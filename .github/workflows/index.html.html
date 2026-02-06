@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jaan 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ===== PAGE ===== */
+.wrapper {
+  min-height: 100vh;
+  padding: 40px 15px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* ===== SIDE CUTE MESSAGES ===== */
+.corner {
+  position: fixed;
+  max-width: 170px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px);
+  padding: 14px 16px;
+  border-radius: 22px;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  z-index: 10;
+}
+
+.top-left { top: 20px; left: 20px; }
+.top-right { top: 20px; right: 20px; }
+.mid-left { top: 45%; left: 20px; }
+.mid-right { top: 45%; right: 20px; }
+.bottom-left { bottom: 20px; left: 20px; }
+.bottom-right { bottom: 20px; right: 20px; }
+
+/* ===== MUSIC BUTTON (RIGHT SIDE) ===== */
+.music-btn {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ff4f9a;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  animation: pulse 1.8s infinite;
+  z-index: 1000;
+}
+
+@keyframes pulse {
+  0% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.1); }
+  100% { transform: translateY(-50%) scale(1); }
+}
+
+/* ===== COLLAGE ===== */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 760px;
+  width: 100%;
+  margin-bottom: 45px;
+}
+
+.img-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== CENTER IMAGE ===== */
+.center {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.center img {
+  height: 100%;
+}
+
+/* ===== CENTER TEXT ===== */
+.center-text {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,105,180,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.center-text h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.center-text h3 {
+  margin-top: 10px;
+}
+
+/* ===== MESSAGE CARD ===== */
+.card {
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  padding: 28px 22px;
+  border-radius: 26px;
+  max-width: 430px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== EMOJI FLOW ===== */
+.emoji {
+  position: fixed;
+  bottom: -40px;
+  font-size: 22px;
+  animation: rise 6s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" onclick="playMusic()">🎵</button>
+<audio id="song" src="song.mp3"></audio>
+
+<!-- SIDE MESSAGES -->
+<div class="corner top-left">💗 Always your biggest fan</div>
+<div class="corner top-right">🥹 Missing you today</div>
+<div class="corner mid-left">🤍 You mean everything</div>
+<div class="corner mid-right">✨ So proud of you</div>
+<div class="corner bottom-left">💞 Forever & always</div>
+<div class="corner bottom-right">🎂 My favorite human</div>
+
+<div class="wrapper">
+
+  <!-- IMAGE COLLAGE -->
+  <div class="collage">
+    <div class="img-box"><img src="bg6.jpeg"></div>
+    <div class="img-box"><img src="bg2.jpeg"></div>
+
+    <div class="img-box center">
+      <img src="jaan.jpg">
+      <div class="center-text">
+        <h1>🎂 Happy Birthday Jaan</h1>
+        <h3>💖 I Love You 💖</h3>
+      </div>
+    </div>
+
+    <div class="img-box"><img src="bg4.jpeg"></div>
+    <div class="img-box"><img src="bg5.jpeg"></div>
+  </div>
+
+  <!-- MESSAGE -->
+  <div class="card">
+    <p>
+      Sorry I couldn’t make it today ❤️🥹<br>
+      But my heart is with you always 💞
+    </p>
+  </div>
+
+</div>
+
+<!-- JS -->
+<script>
+function playMusic() {
+  const song = document.getElementById("song");
+  song.paused ? song.play() : song.pause();
+}
+
+const emojis = ["💗","💖","💞","✨","🥹","🎂","❤️"];
+
+setInterval(() => {
+  const e = document.createElement("div");
+  e.className = "emoji";
+  e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 7000);
+}, 500);
+</script>
+
+</body>
+</html>
